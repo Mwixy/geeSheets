@@ -1,0 +1,119 @@
+{
+  "name": "geesheets",
+  "productName": "geeSheets",
+  "version": "1.0.0",
+  "description": "Spreadsheet app with an Excel-style interface that opens .xlsx files and syncs with Google Sheets",
+  "main": "src/main.js",
+  "homepage": "https://github.com/Mwixy/geeSheets",
+  "author": {
+    "name": "Mwixy",
+    "email": "137167320+Mwixy@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "bundle": "node scripts/bundle.js",
+    "selftest": "electron . --selftest",
+    "test": "node scripts/test-engine.js && node scripts/test-google.js",
+    "test:google": "node scripts/test-google.js",
+    "dist": "electron-builder --linux deb AppImage snap",
+    "dist:win": "electron-builder --win nsis zip"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "exceljs": "^4.4.0",
+    "fast-formula-parser": "^1.0.19",
+    "material-symbols": "^0.27.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "build": {
+    "appId": "org.geesheets.app",
+    "productName": "geeSheets",
+    "files": [
+      "src/**/*",
+      "build/icons/**/*",
+      "node_modules/material-symbols/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "xlsx",
+        "name": "Excel Workbook",
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      {
+        "ext": "xls",
+        "name": "Excel 97-2003 Workbook",
+        "mimeType": "application/vnd.ms-excel"
+      },
+      {
+        "ext": "csv",
+        "name": "CSV File",
+        "mimeType": "text/csv"
+      },
+      {
+        "ext": "ods",
+        "name": "OpenDocument Spreadsheet",
+        "mimeType": "application/vnd.oasis.opendocument.spreadsheet"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Office;Spreadsheet",
+      "icon": "build/icons",
+      "executableName": "geesheets",
+      "maintainer": "Mwixy <137167320+Mwixy@users.noreply.github.com>",
+      "synopsis": "Spreadsheet app with Excel files and Google Sheets sync",
+      "description": "geeSheets opens, edits and saves Excel (.xlsx, .xls), CSV and OpenDocument spreadsheets, and can sign in to Google to edit your own and shared Google Sheets with automatic saving."
+    },
+    "deb": {
+      "packageCategory": "editors",
+      "priority": "optional"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "geeSheets",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "snap": {
+      "grade": "stable",
+      "confinement": "strict",
+      "summary": "Spreadsheet app with Excel files and Google Sheets sync",
+      "base": "core22",
+      "plugs": [
+        "default"
+      ]
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mwixy/geeSheets.git"
+  }
+}

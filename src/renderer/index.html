@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'">
+  <title>geeSheets</title>
+  <link rel="stylesheet" href="../../node_modules/material-symbols/outlined.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sheets.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <img class="tb-logo" src="logo.png" alt="">
+      <div class="qat">
+        <label class="autosave" id="autosaveWrap" title="AutoSave saves your workbook automatically while you work"><span>AutoSave</span><span class="toggle" id="autosave"><span class="knob"></span><span class="tl">Off</span></span></label>
+        <button class="qb" data-cmd="save" title="Save (Ctrl+S)"><span class="ms">save</span></button>
+        <button class="qb" data-cmd="undo" id="qUndo" title="Undo (Ctrl+Z)"><span class="ms">undo</span></button>
+        <button class="qb caret" data-menu="undoList" title="Undo history"><span class="ms">arrow_drop_down</span></button>
+        <button class="qb" data-cmd="redo" id="qRedo" title="Redo (Ctrl+Y)"><span class="ms">redo</span></button>
+        <button class="qb caret" data-menu="qat" title="Customize Quick Access Toolbar"><span class="ms">arrow_drop_down</span></button>
+      </div>
+      <div class="tb-title" id="docTitle">Book1 - geeSheets</div>
+      <span class="sync" id="syncState" title=""></span>
+      <div class="tb-search"><span class="ms">search</span><input id="tellMe" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+      <div class="tb-right">
+        <div class="avatar" id="avatar" title="Account"><span class="ms">person</span></div>
+        <button class="wc" id="wcMin" title="Minimize"><span class="ms">remove</span></button>
+        <button class="wc" id="wcMax" title="Maximize"><span class="ms">crop_square</span></button>
+        <button class="wc close" id="wcClose" title="Close"><span class="ms">close</span></button>
+      </div>
+    </header>
+    <div id="roBar" class="hidden"><span class="ms">visibility</span><span id="roText"></span></div>
+    <nav id="tabs"></nav>
+    <section id="ribbon"></section>
+    <div id="fxBar">
+      <div class="namebox"><input id="nameBox" spellcheck="false" autocomplete="off"><button id="nameBoxDd" tabindex="-1"><span class="ms">arrow_drop_down</span></button></div>
+      <span class="fx-sep">⋮</span>
+      <button class="fxb" id="fxCancel" title="Cancel"><span class="ms">close</span></button>
+      <button class="fxb" id="fxEnter" title="Enter"><span class="ms">check</span></button>
+      <button class="fxb" id="fxInsert" title="Insert Function"><i>fx</i></button>
+      <textarea id="fxInput" rows="1" spellcheck="false" autocomplete="off"></textarea>
+      <button class="fxb" id="fxExpand" title="Expand Formula Bar"><span class="ms">expand_more</span></button>
+    </div>
+    <div id="workspace">
+      <main id="gridArea">
+        <div id="gridWrap">
+          <canvas id="gridCanvas"></canvas>
+          <div id="gridScroll" tabindex="0"><div id="gridSpacer"></div></div>
+          <div id="objLayer"></div>
+          <textarea id="cellEditor" class="hidden" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+        <div id="sheetBar">
+          <button class="snav" id="sPrev" title="Previous sheet"><span class="ms">chevron_left</span></button>
+          <button class="snav" id="sNext" title="Next sheet"><span class="ms">chevron_right</span></button>
+          <div id="sheetTabs"></div>
+          <button class="snav add" id="sAdd" title="New sheet"><span class="ms">add</span></button>
+          <span class="grow"></span>
+        </div>
+      </main>
+      <aside id="sidePane" class="hidden"></aside>
+    </div>
+    <footer id="status">
+      <span class="sb" id="stMode">Ready</span>
+      <span class="sb ico" id="stA11y" title="Accessibility"><span class="ms">accessibility_new</span></span>
+      <span class="grow"></span>
+      <span class="sb" id="stAgg"></span>
+      <button class="sb ico on" data-view="normal" title="Normal"><span class="ms">grid_on</span></button>
+      <button class="sb ico" data-view="layout" title="Page Layout"><span class="ms">description</span></button>
+      <button class="sb ico" data-view="break" title="Page Break Preview"><span class="ms">grid_view</span></button>
+      <button class="sb ico" id="zOut" title="Zoom Out"><span class="ms">remove</span></button>
+      <input type="range" id="zoomSlider" min="10" max="400" value="100">
+      <button class="sb ico" id="zIn" title="Zoom In"><span class="ms">add</span></button>
+      <button class="sb" id="zPct">100%</button>
+    </footer>
+  </div>
+  <div id="backstage" class="hidden"></div>
+  <div id="popups"></div>
+  <div id="printArea"></div>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/formula.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/functions.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/ops.js"></script>
+  <script src="js/io.js"></script>
+  <script src="js/gsync.js"></script>
+  <script src="js/objects.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ribbon.js"></script>
+  <script src="js/backstage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
